@@ -43,7 +43,7 @@ class TestAIOpsLogTriage(unittest.TestCase):
             self.assertIsInstance(data["findings"], list)
 
             md = triage.render_markdown(triage.build_report([sample]))
-            self.assertIn("# AIOps Incident Triage Report", md)
+            self.assertIn("# Incident Triage Report", md)
             self.assertIn("OOM_KILLER", md)
 
     def test_clean_log_has_no_findings(self) -> None:

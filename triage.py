@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""AIOps Log Triage Agent — analyze Linux, Nginx, Docker & Zabbix logs.
+"""Scan Linux, Nginx, Docker, and Zabbix logs and write a triage report.
 
-Zero required dependencies (Python 3.10+ stdlib).
-Optional LLM enrichment via OPENAI_API_KEY, GEMINI_API_KEY, or local Ollama.
+Uses the Python 3.10+ standard library only. Optionally sends the compact
+JSON summary to OpenAI, Gemini, or local Ollama when --llm is provided.
 """
 
 from __future__ import annotations
@@ -332,7 +332,7 @@ def enrich_with_llm(report: TriageReport, provider: str) -> tuple[str | None, st
 
 def render_markdown(report: TriageReport) -> str:
     lines = [
-        "# AIOps Incident Triage Report",
+        "# Incident Triage Report",
         "",
         f"- **Generated:** {report.generated_at}",
         f"- **Overall Severity:** `{report.overall_severity}`",
@@ -409,7 +409,7 @@ def build_report(paths: list[Path], llm_provider: str = "none") -> TriageReport:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="AIOps Log Triage Agent (Linux/Nginx/Docker/Zabbix)")
+    parser = argparse.ArgumentParser(description="Analyze Linux, Nginx, Docker, and Zabbix logs")
     parser.add_argument("logs", nargs="+", type=Path, help="One or more log file paths to analyze")
     parser.add_argument("--format", choices=("md", "json"), default="md", help="Output format (default: md)")
     parser.add_argument("--output", "-o", type=Path, default=None, help="Optional file path to write report")
